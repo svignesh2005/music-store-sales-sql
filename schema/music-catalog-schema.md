@@ -92,10 +92,6 @@ Stores artist information.
 
 
 
-\---
-
-
-
 \### 3.2 Album
 
 
@@ -128,13 +124,11 @@ Stores album information and associates each album with an artist.
 
 \*\*Notes:\*\*
 
-\- Each album belongs to an artist through `artist\_id`.
+\- Each album belongs to exactly one artist through `artist\_id`.
 
 \- Album titles are required.
 
-
-
-\---
+\- An artist can have multiple albums.
 
 
 
@@ -190,13 +184,11 @@ Stores individual track information, including its album, media type, genre, com
 
 \- A track must have a name, media type, duration, and unit price.
 
-\- Album and genre associations are nullable.
+\- Album and genre associations are optional because their foreign key columns allow NULL values.
 
 \- Composer and file size are optional fields.
 
-
-
-\---
+\- Each track must reference exactly one media type.
 
 
 
@@ -228,9 +220,7 @@ Stores genre categories associated with tracks.
 
 \- Genre names may be NULL.
 
-
-
-\---
+\- One genre can be associated with multiple tracks.
 
 
 
@@ -256,7 +246,13 @@ Stores media format/type information for tracks.
 
 
 
-\---
+\*\*Notes:\*\*
+
+\- Each media type is uniquely identified by `media\_type\_id`.
+
+\- Media type names may be NULL.
+
+\- One media type can be associated with multiple tracks.
 
 
 
@@ -288,9 +284,7 @@ Stores playlist information.
 
 \- Playlist names may be NULL.
 
-
-
-\---
+\- A playlist can contain multiple tracks through the `playlist\_track` table.
 
 
 
@@ -335,6 +329,8 @@ Associates tracks with playlists and implements the many-to-many relationship be
 \- A track can belong to multiple playlists.
 
 \- The composite primary key prevents the same track from being added more than once to the same playlist.
+
+\- Both foreign key columns are mandatory.
 
 
 
@@ -400,15 +396,15 @@ Associates tracks with playlists and implements the many-to-many relationship be
 
 
 
-\- \*\*Artist → Album:\*\* One artist can have multiple albums. Each album references one artist.
+\- \*\*Artist → Album:\*\* One artist can have multiple albums. Each album references exactly one artist.
 
-\- \*\*Album → Track:\*\* One album can contain multiple tracks. A track can optionally reference an album.
+\- \*\*Album → Track:\*\* One album can contain multiple tracks. A track can optionally reference one album.
 
-\- \*\*Genre → Track:\*\* One genre can be associated with multiple tracks. A track can optionally reference a genre.
+\- \*\*Genre → Track:\*\* One genre can be associated with multiple tracks. A track can optionally reference one genre.
 
-\- \*\*Media Type → Track:\*\* One media type can be associated with multiple tracks. Each track references a media type.
+\- \*\*Media Type → Track:\*\* One media type can be associated with multiple tracks. Each track must reference one media type.
 
-\- \*\*Playlist ↔ Track:\*\* Many-to-many relationship implemented through `playlist\_track`.
+\- \*\*Playlist ↔ Track:\*\* Many-to-many relationship implemented through the `playlist\_track` table.
 
 
 
@@ -426,9 +422,9 @@ erDiagram
 
 &#x20;   ARTIST ||--o{ ALBUM : has
 
-&#x20;   ALBUM ||--o{ TRACK : contains
+&#x20;   ALBUM o|--o{ TRACK : contains
 
-&#x20;   GENRE ||--o{ TRACK : categorizes
+&#x20;   GENRE o|--o{ TRACK : categorizes
 
 &#x20;   MEDIA\_TYPE ||--o{ TRACK : defines
 
@@ -580,23 +576,23 @@ They can be used to investigate:
 
 
 
-\- Track distribution by genre
+\- Track distribution by genre.
 
-\- Album counts by artist
+\- Album counts by artist.
 
-\- Artists with the largest music catalogs
+\- Artists with the largest music catalogs.
 
-\- Track duration analysis
+\- Track duration analysis.
 
-\- Average track price
+\- Average track price.
 
-\- Media type distribution
+\- Media type distribution.
 
-\- Playlist composition
+\- Playlist composition.
 
-\- Tracks appearing in multiple playlists
+\- Tracks appearing in multiple playlists.
 
-\- Genre-wise catalog comparisons
+\- Genre-wise catalog comparisons.
 
 
 

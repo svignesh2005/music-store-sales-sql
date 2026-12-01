@@ -4,7 +4,7 @@
 
 This document describes the music catalog portion of the Chinook database used in the Music Store Sales Analysis project.
 
-The schema covers music-related entities such as artists, albums, tracks, genres, media types, and playlists. It also documents the relationships between these tables using primary keys and foreign keys.
+The schema covers music-related entities such as artists, albums, tracks, genres, media types, and playlists. It documents the structure and relationships between these tables using primary keys and foreign keys.
 
 **Database:** Chinook  
 **DBMS:** PostgreSQL  
@@ -22,8 +22,8 @@ The music catalog consists of the following seven tables:
 | `album` | Stores album titles and their associated artists. |
 | `track` | Stores individual music tracks and their attributes. |
 | `genre` | Stores music genre categories. |
-| `media_type` | Stores the different media formats/types. |
-| `playlist` | Stores playlist names. |
+| `media_type` | Stores different media formats and types. |
+| `playlist` | Stores playlist information. |
 | `playlist_track` | Connects playlists with tracks. |
 
 ---
